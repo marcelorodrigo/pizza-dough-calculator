@@ -19,7 +19,7 @@ pnpm test:e2e       # Playwright; auto-runs `pnpm generate` + `pnpm preview`
 pnpm test:e2e tests/e2e/static-app.spec.ts         # single e2e file
 ```
 
-`pnpm preview` runs `scripts/preview.mjs` with the pinned `sirv` dev dependency. It serves client routes from `index.html` and returns 404 for missing assets; set `HOST=0.0.0.0` to bind all interfaces. Do not use `nuxt preview` for the static preset: Nitro writes `npx serve public` into `.output/nitro.json`, and npm 11 rejects this repo's pnpm-only `devEngines`. Do not invoke `npx`/`npm` from scripts.
+`pnpm preview` runs `scripts/preview.mjs` with the pinned `sirv` dev dependency. It serves client routes from `index.html` and returns 404 for missing assets; set `HOST=0.0.0.0` to bind all interfaces. Do not use `nuxt preview` for the static preset: Nitro writes `npx serve public` into `.output/nitro.json`, which breaks under this pnpm-only repo. Do not invoke `npx`/`npm` from scripts.
 
 There is **no lint or format script** and no ESLint/Prettier config. Do not invent one; verify with `pnpm typecheck` and `pnpm test`.
 
