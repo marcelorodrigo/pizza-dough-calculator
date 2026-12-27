@@ -80,6 +80,6 @@ async function shareRecipe() {
         Share recipe
       </button>
     </div>
-    <p class="mb-0 mt-[10px] min-h-[16px] text-[11px] text-muted" role="status" aria-live="polite">{{ statusMessage }}</p>
+    <output class="mb-0 mt-[10px] block min-h-[16px] text-[11px] text-muted" aria-live="polite">{{ statusMessage }}</output>
   </section>
 </template>

@@ -9,11 +9,11 @@ const BASE64URL_PATTERN = /^[A-Za-z0-9_-]+$/
 
 function toBase64Url(bytes: Uint8Array): string {
   let binary = ''
-  for (const byte of bytes) binary += String.fromCharCode(byte)
+  for (const byte of bytes) binary += String.fromCodePoint(byte)
   return btoa(binary)
-    .replace(/\+/g, '-')
-    .replace(/\//g, '_')
-    .replace(/=+$/, '')
+    .replaceAll('+', '-')
+    .replaceAll('/', '_')
+    .replaceAll('=', '')
 }
 
 function fromBase64Url(payload: string): Uint8Array | null {
@@ -21,13 +21,13 @@ function fromBase64Url(payload: string): Uint8Array | null {
   if (payload.length % 4 === 1) return null
 
   const base64 = payload
-    .replace(/-/g, '+')
-    .replace(/_/g, '/')
+    .replaceAll('-', '+')
+    .replaceAll('_', '/')
     .padEnd(payload.length + ((4 - (payload.length % 4)) % 4), '=')
   const binary = atob(base64)
   const bytes = new Uint8Array(binary.length)
   for (let index = 0; index < binary.length; index += 1) {
-    bytes[index] = binary.charCodeAt(index)
+    bytes[index] = binary.codePointAt(index) ?? 0
   }
   return bytes
 }
