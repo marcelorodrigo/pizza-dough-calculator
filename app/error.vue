@@ -7,16 +7,16 @@ const props = defineProps<{
   error: NuxtError
 }>()
 
-const isNotFound = computed(() => props.error?.statusCode === 404)
+const isNotFound = computed(() => props.error?.status === 404)
 const title = computed(() => isNotFound.value ? 'Page not found' : 'Something went wrong')
 const message = computed(() => isNotFound.value
   ? 'The page you were looking for has moved, been removed, or never made it out of the oven.'
   : 'An unexpected error interrupted this bake. Try again or head back to the recipe calculator.')
-const codeLabel = computed(() => isNotFound.value ? 'Error 404' : `Error ${props.error?.statusCode ?? 500}`)
+const codeLabel = computed(() => isNotFound.value ? 'Error 404' : `Error ${props.error?.status ?? 500}`)
 
 /** Clears the Nuxt error state and returns to the recipe calculator. */
 function goHome() {
-  clearError({ redirect: '/' })
+  void clearError({ redirect: '/' })
 }
 </script>
 

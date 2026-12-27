@@ -76,4 +76,24 @@ describe('usePersistedCalculatorState', () => {
     expect(invalid.getState().value).toEqual({ value: 1 })
     invalid.wrapper.unmount()
   })
+
+  it('falls back to defaults during SSR when no store is available', async () => {
+    vi.stubGlobal('useNuxtApp', () => ({}))
+    let state: Ref<CalculatorState> | undefined
+    const component = defineComponent({
+      setup() {
+        state = usePersistedCalculatorState('calculator', () => ({ value: 1 }), isCalculatorState)
+        return () => h('div')
+      }
+    })
+
+    const wrapper = mount(component)
+    await nextTick()
+    expect(state!.value).toEqual({ value: 1 })
+    state!.value = { value: 3 }
+    await nextTick()
+    expect(state!.value).toEqual({ value: 3 })
+    wrapper.unmount()
+    vi.unstubAllGlobals()
+  })
 })

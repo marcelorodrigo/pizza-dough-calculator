@@ -14,7 +14,7 @@ function createStore(saved: unknown = null): CalculatorStateStore {
 }
 
 /** Mounts a component that exposes the theme controller for assertions. */
-function mountTheme(store: CalculatorStateStore) {
+function mountTheme(store?: CalculatorStateStore) {
   let controller: ReturnType<typeof useThemePreference> | undefined
   const component = defineComponent({
     setup() {
@@ -70,6 +70,17 @@ describe('useThemePreference', () => {
     vi.unstubAllGlobals()
     document.documentElement.classList.remove('dark')
     document.querySelectorAll('meta[name="theme-color"]').forEach(meta => meta.remove())
+  })
+
+  it('falls back to the system preference when no store is available', async () => {
+    vi.stubGlobal('useNuxtApp', () => ({}))
+    installMedia(true)
+
+    const { getController } = mountTheme()
+    await nextTick()
+
+    expect(getController().preference.value).toBe('system')
+    expect(isDark()).toBe(true)
   })
 
   it('restores a saved preference and applies it immediately', async () => {
