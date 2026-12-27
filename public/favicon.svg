@@ -1,4 +1,5 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="Tipo 00 pizza slice">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <!-- simplified derivative of logo.svg: keep the two in sync when the slice art changes -->
   <defs>
     <clipPath id="sauce">
       <path d="M256 448 L124 232 Q256 140 388 232 Z"/>

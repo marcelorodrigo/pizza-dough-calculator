@@ -17,7 +17,6 @@ const { preference, setPreference } = useThemePreference()
           class="h-[35px] w-[35px] below-720:h-[31px] below-720:w-[31px]"
           src="/logo.svg"
           alt=""
-          aria-hidden="true"
         >
         <span class="text-[18px] font-bold tracking-[-.05em] below-720:text-[16px]">Tipo <span class="text-clay-dark">00</span></span>
       </NuxtLink>
