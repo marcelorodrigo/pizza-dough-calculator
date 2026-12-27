@@ -199,6 +199,12 @@ export function setFlourCount(input: DoughRecipeInput, flourCount: number): Doug
   return normalizeDisabledDoughRecipeFields(next)
 }
 
+export function toggleAutolysis(input: DoughRecipeInput): DoughRecipeInput {
+  const next = copyInput(input)
+  next.preferments.autolysisEnabled = !next.preferments.autolysisEnabled
+  return normalizeDisabledDoughRecipeFields(next)
+}
+
 export function togglePreferment(input: DoughRecipeInput, preferment: PrefermentType): DoughRecipeInput {
   const next = copyInput(input)
   const isEnabling = !next.preferments[`${preferment}Enabled`]

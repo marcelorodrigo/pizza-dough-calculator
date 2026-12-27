@@ -62,22 +62,21 @@ function update<K extends keyof DoughRecipeInput['target']>(
     </ToggleFieldGroup>
 
     <hr class="my-[18px] border-t border-line-subtle">
-    <FormGrid :columns="2">
+    <div class="grid grid-cols-2 gap-[14px] below-420:grid-cols-1">
       <NumberField label="Old dough out" unit="g" :model-value="modelValue.oldDoughOutGrams" :min="0" :max="500" :step="10" :error="errors['target.oldDoughOutGrams']" @update:model-value="update('oldDoughOutGrams', $event)" />
-    </FormGrid>
-    <ToggleFieldGroup
-      :model-value="modelValue.oldDoughInEnabled"
-      label="Include old dough in"
-      class="mt-[14px]"
-      @update:model-value="update('oldDoughInEnabled', $event)"
-    >
-      <NumberField label="Old dough in" unit="%" :model-value="modelValue.oldDoughInPercent" :min="0" :max="20" :step="1" :error="errors['target.oldDoughInPercent']" @update:model-value="update('oldDoughInPercent', $event)" />
-      <SelectField
-        label="Old dough strength"
-        :options="oldDoughStrengthOptions"
-        :model-value="modelValue.oldDoughStrength"
-        @update:model-value="update('oldDoughStrength', $event as DoughRecipeInput['target']['oldDoughStrength'])"
-      />
-    </ToggleFieldGroup>
+      <ToggleFieldGroup
+        :model-value="modelValue.oldDoughInEnabled"
+        label="Include old dough in"
+        @update:model-value="update('oldDoughInEnabled', $event)"
+      >
+        <NumberField label="Old dough in" unit="%" :model-value="modelValue.oldDoughInPercent" :min="0" :max="20" :step="1" :error="errors['target.oldDoughInPercent']" @update:model-value="update('oldDoughInPercent', $event)" />
+        <SelectField
+          label="Old dough strength"
+          :options="oldDoughStrengthOptions"
+          :model-value="modelValue.oldDoughStrength"
+          @update:model-value="update('oldDoughStrength', $event as DoughRecipeInput['target']['oldDoughStrength'])"
+        />
+      </ToggleFieldGroup>
+    </div>
   </SectionCard>
 </template>

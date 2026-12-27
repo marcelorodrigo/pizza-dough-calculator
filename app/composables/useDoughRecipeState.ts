@@ -7,6 +7,7 @@ import {
   normalizeDisabledDoughRecipeFields,
   setFlourCount,
   setTemperatureUnit,
+  toggleAutolysis,
   togglePreferment
 } from '../domain/dough-recipe/transitions'
 import { validateDoughRecipeInput } from '../domain/dough-recipe/validation'
@@ -68,17 +69,9 @@ export function useDoughRecipeState() {
   }
 
   function changePreferment(preferment: 'autolysis' | PrefermentType) {
-    if (preferment === 'autolysis') {
-      recipe.value = normalizeDisabledDoughRecipeFields({
-        ...recipe.value,
-        preferments: {
-          ...recipe.value.preferments,
-          autolysisEnabled: !recipe.value.preferments.autolysisEnabled
-        }
-      })
-      return
-    }
-    recipe.value = togglePreferment(recipe.value, preferment)
+    recipe.value = preferment === 'autolysis'
+      ? toggleAutolysis(recipe.value)
+      : togglePreferment(recipe.value, preferment)
   }
 
   return {

@@ -1,4 +1,6 @@
 <script setup lang="ts">
+defineOptions({ inheritAttrs: false })
+
 withDefaults(defineProps<{
   label: string
   ariaLabel?: string
@@ -10,18 +12,24 @@ const model = defineModel<boolean>({ required: true })
 </script>
 
 <template>
-  <div>
-    <div class="flex flex-wrap gap-x-[20px] gap-y-[12px]">
-      <CheckboxField
-        :label="label"
-        :aria-label="ariaLabel"
-        :model-value="model"
-        @update:model-value="model = $event"
-      />
-      <slot name="actions" />
-    </div>
-    <FormGrid v-if="model" :columns="fieldColumns" class="mt-[14px]">
-      <slot />
-    </FormGrid>
+  <div v-if="$slots.actions" :class="['flex flex-wrap gap-x-[20px] gap-y-[12px]', $attrs.class]">
+    <CheckboxField
+      :label="label"
+      :aria-label="ariaLabel"
+      :model-value="model"
+      @update:model-value="model = $event"
+    />
+    <slot name="actions" />
   </div>
+  <CheckboxField
+    v-else
+    :class="$attrs.class"
+    :label="label"
+    :aria-label="ariaLabel"
+    :model-value="model"
+    @update:model-value="model = $event"
+  />
+  <FormGrid v-if="model" :columns="fieldColumns" class="col-span-full">
+    <slot />
+  </FormGrid>
 </template>
