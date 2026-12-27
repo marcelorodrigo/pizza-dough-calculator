@@ -64,6 +64,8 @@ export default defineNuxtConfig({
     workbox: {
       globPatterns: ['**/*.{css,html,ico,js,png,svg,webmanifest,woff2}'],
       navigateFallback: '/',
+      // Without this the SPA fallback serves index.html for these in-SW navigations
+      navigateFallbackDenylist: [/^\/sitemap\.xml$/, /^\/robots\.txt$/],
       cleanupOutdatedCaches: true
     },
     devOptions: { enabled: false }
