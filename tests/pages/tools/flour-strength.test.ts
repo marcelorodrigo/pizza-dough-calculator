@@ -15,6 +15,7 @@ describe('FlourStrengthPage', () => {
   it('wires persisted flour strength state into the calculator', () => {
     const store = { load: vi.fn(() => null), save: vi.fn() }
     vi.stubGlobal('useNuxtApp', () => ({ $calculatorStateStore: store }))
+    vi.stubGlobal('useHead', vi.fn())
 
     const wrapper = mount(FlourStrengthPage, {
       global: {

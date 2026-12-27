@@ -2,12 +2,15 @@
 import { createDefaultTinDoughMassState } from '../../domain/calculator-inputs'
 import { isTinDoughMassCalculatorState } from '../../domain/calculator-persistence'
 import { usePersistedCalculatorState } from '../../composables/usePersistedCalculatorState'
+import { createPageHead } from '../../utils/seo'
 
 const calculator = usePersistedCalculatorState(
   'tin-mass',
   createDefaultTinDoughMassState,
   isTinDoughMassCalculatorState
 )
+
+useHead(createPageHead('/tools/tin-mass'))
 </script>
 
 <template>

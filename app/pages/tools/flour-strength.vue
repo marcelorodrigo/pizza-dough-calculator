@@ -2,12 +2,15 @@
 import { createDefaultFlourStrengthState } from '../../domain/calculator-inputs'
 import { isFlourStrengthCalculatorState } from '../../domain/calculator-persistence'
 import { usePersistedCalculatorState } from '../../composables/usePersistedCalculatorState'
+import { createPageHead } from '../../utils/seo'
 
 const calculator = usePersistedCalculatorState(
   'flour-strength',
   createDefaultFlourStrengthState,
   isFlourStrengthCalculatorState
 )
+
+useHead(createPageHead('/tools/flour-strength'))
 </script>
 
 <template>
