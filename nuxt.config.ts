@@ -2,6 +2,8 @@ import tailwindcss from '@tailwindcss/vite'
 import { calculatorRoutes } from './app/utils/calculator-routes'
 import { createThemeInitScript } from './app/utils/theme-init-script'
 
+const siteDescription = 'A baker-focused pizza dough calculator, ready for your next bake.'
+
 // https://nuxt.com/docs/api/configuration/nuxt-config
 export default defineNuxtConfig({
   ssr: false,
@@ -17,12 +19,26 @@ export default defineNuxtConfig({
     head: {
       title: 'Tipo 00 — Pizza dough calculator',
       meta: [
-        { name: 'description', content: 'A baker-focused pizza dough calculator, ready for your next bake.' },
+        { name: 'description', content: siteDescription },
         { name: 'color-scheme', content: 'light dark' },
         { name: 'viewport', content: 'width=device-width, initial-scale=1, viewport-fit=cover' }
       ],
       link: [{ rel: 'icon', type: 'image/x-icon', href: '/favicon.ico' }],
-      script: [{ innerHTML: createThemeInitScript(), tagPriority: 'critical' }]
+      script: [
+        { innerHTML: createThemeInitScript(), tagPriority: 'critical' },
+        {
+          type: 'application/ld+json',
+          innerHTML: JSON.stringify({
+            '@context': 'https://schema.org',
+            '@type': 'WebApplication',
+            name: 'Tipo 00',
+            url: 'https://pizza.marcelorodrigo.com',
+            description: siteDescription,
+            applicationCategory: 'UtilitiesApplication',
+            operatingSystem: 'Any'
+          })
+        }
+      ]
     }
   },
   pwa: {
