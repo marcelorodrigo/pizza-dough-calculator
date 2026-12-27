@@ -1,14 +1,21 @@
-import { createReadStream } from 'node:fs'
+import { createReadStream, existsSync, statSync } from 'node:fs'
 import { createServer } from 'node:http'
 import { extname, join } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import sirv from 'sirv'
 
 const root = fileURLToPath(new URL('../.output/public/', import.meta.url))
-const indexFile = join(root, 'index.html')
+const notFoundFile = join(root, '404.html')
 const host = process.env.HOST || 'localhost'
 const port = 4173
-const serveStatic = sirv(root, { single: true, ignores: ['^/_nuxt/'] })
+const serveStatic = sirv(root, { ignores: ['^/_nuxt/'] })
+
+/** Streams a file with an explicit status and content type. */
+function sendFile(res, file, status, contentType) {
+  res.statusCode = status
+  res.setHeader('Content-Type', contentType)
+  createReadStream(file).pipe(res)
+}
 
 const server = createServer((req, res) => {
   serveStatic(req, res, () => {
@@ -21,9 +28,23 @@ const server = createServer((req, res) => {
       return
     }
 
-    res.statusCode = 200
-    res.setHeader('Content-Type', 'text/html; charset=utf-8')
-    createReadStream(indexFile).pipe(res)
+    const relative = pathname.replace(/^\/+|\/+$/g, '')
+    const segments = relative ? relative.split('/') : []
+    if (!segments.includes('..')) {
+      const routeFile = join(root, relative, 'index.html')
+      if (existsSync(routeFile) && statSync(routeFile).isFile()) {
+        sendFile(res, routeFile, 200, 'text/html; charset=utf-8')
+        return
+      }
+    }
+
+    if (existsSync(notFoundFile)) {
+      sendFile(res, notFoundFile, 404, 'text/html; charset=utf-8')
+      return
+    }
+
+    res.statusCode = 404
+    res.end('Not found')
   })
 })
 

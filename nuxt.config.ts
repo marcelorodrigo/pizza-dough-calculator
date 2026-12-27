@@ -6,41 +6,40 @@ const siteDescription = 'A baker-focused pizza dough calculator, ready for your 
 
 // https://nuxt.com/docs/api/configuration/nuxt-config
 export default defineNuxtConfig({
-  ssr: false,
+  ssr: true,
   components: [{ path: '~/components', pathPrefix: false }],
   vite: {
     plugins: [tailwindcss()]
   },
   compatibilityDate: '2025-07-15',
+  experimental: {
+    prerenderErrorPages: true
+  },
   devtools: { enabled: true },
   css: ['~/assets/css/main.css'],
   modules: ['@vite-pwa/nuxt'],
   app: {
     head: {
       title: 'Tipo 00 — Pizza dough calculator',
+      htmlAttrs: { lang: 'en' },
       meta: [
         { name: 'description', content: siteDescription },
         { name: 'color-scheme', content: 'light dark' },
-        { name: 'viewport', content: 'width=device-width, initial-scale=1, viewport-fit=cover' }
+        { name: 'viewport', content: 'width=device-width, initial-scale=1, viewport-fit=cover' },
+        { name: 'theme-color', content: '#f5f2eb', media: '(prefers-color-scheme: light)' },
+        { name: 'theme-color', content: '#161311', media: '(prefers-color-scheme: dark)' },
+        { property: 'og:site_name', content: 'Tipo 00' },
+        { property: 'og:locale', content: 'en_US' },
+        { property: 'og:type', content: 'website' },
+        { name: 'twitter:card', content: 'summary_large_image' }
       ],
       link: [
         { rel: 'icon', type: 'image/svg+xml', href: '/favicon.svg' },
-        { rel: 'icon', type: 'image/x-icon', href: '/favicon.ico' }
+        { rel: 'icon', type: 'image/x-icon', href: '/favicon.ico' },
+        { rel: 'apple-touch-icon', sizes: '180x180', href: '/apple-touch-icon.png' }
       ],
       script: [
-        { innerHTML: createThemeInitScript(), tagPriority: 'critical' },
-        {
-          type: 'application/ld+json',
-          innerHTML: JSON.stringify({
-            '@context': 'https://schema.org',
-            '@type': 'WebApplication',
-            name: 'Tipo 00',
-            url: 'https://pizza.marcelorodrigo.com',
-            description: siteDescription,
-            applicationCategory: 'UtilitiesApplication',
-            operatingSystem: 'Any'
-          })
-        }
+        { innerHTML: createThemeInitScript() }
       ]
     }
   },

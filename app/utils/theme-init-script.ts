@@ -30,15 +30,22 @@ export function createThemeInitScript(): string {
   const dark = preference === 'dark' || (preference === 'system' && systemPrefersDark)
   root.classList.toggle('dark', dark)
   const color = dark ? ${darkColor} : ${lightColor}
-  const metas = Array.from(document.querySelectorAll('meta[name="theme-color"]'))
-  if (metas.length > 0) {
-    metas[0].setAttribute('content', color)
-    metas.slice(1).forEach((meta) => meta.remove())
-  } else {
-    const meta = document.createElement('meta')
-    meta.setAttribute('name', 'theme-color')
-    meta.setAttribute('content', color)
-    document.head.appendChild(meta)
+  const syncColor = () => {
+    const metas = Array.from(document.querySelectorAll('meta[name="theme-color"]'))
+    if (metas.length > 0) {
+      metas[0].setAttribute('content', color)
+      metas[0].removeAttribute('media')
+      metas.slice(1).forEach((meta) => meta.remove())
+    } else {
+      const meta = document.createElement('meta')
+      meta.setAttribute('name', 'theme-color')
+      meta.setAttribute('content', color)
+      document.head.appendChild(meta)
+    }
+  }
+  syncColor()
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', syncColor, { once: true })
   }
 })()`
 }

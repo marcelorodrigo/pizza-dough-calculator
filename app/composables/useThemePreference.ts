@@ -36,6 +36,7 @@ function applyTheme(theme: ResolvedTheme) {
   if (first) {
     metas.slice(1).forEach(meta => meta.remove())
     first.setAttribute('content', color)
+    first.removeAttribute('media')
     return
   }
 
@@ -49,27 +50,44 @@ function applyTheme(theme: ResolvedTheme) {
 
 /** Creates reactive theme state and persists the user's preference through the store. */
 export function useThemePreference(store?: CalculatorStateStore): ThemePreferenceController {
-  const stateStore = store ?? useNuxtApp().$calculatorStateStore
-  const saved = stateStore.load(THEME_STORAGE_KEY)
-  const preference = ref<ThemePreference>(isThemePreference(saved) ? saved : 'system')
+  const stateStore = store ?? useNuxtApp().$calculatorStateStore ?? {
+    load: () => null,
+    save: () => {}
+  }
+  const preference = ref<ThemePreference>('system')
   const mediaQuery = getMediaQuery()
   const systemPrefersDark = ref(mediaQuery?.matches ?? false)
   const resolvedTheme = computed<ResolvedTheme>(() =>
     resolveTheme(preference.value, systemPrefersDark.value)
   )
+  let isMounted = false
+  let syncTimer: ReturnType<typeof setTimeout> | undefined
 
   /** Keeps the cached system preference in sync with media changes. */
   function onSystemThemeChange(event: MediaQueryListEvent) {
     systemPrefersDark.value = event.matches
   }
 
-  watch(resolvedTheme, theme => applyTheme(theme), { immediate: true })
+  watch(resolvedTheme, theme => {
+    if (isMounted) applyTheme(theme)
+  })
 
   onMounted(() => {
+    const saved = stateStore.load(THEME_STORAGE_KEY)
+    if (isThemePreference(saved)) preference.value = saved
+    isMounted = true
+    applyTheme(resolvedTheme.value)
+    // Re-apply after the head manager's initial async DOM render restores the
+    // server-rendered theme-color metas.
+    syncTimer = setTimeout(() => {
+      applyTheme(resolvedTheme.value)
+      syncTimer = setTimeout(() => applyTheme(resolvedTheme.value), 0)
+    }, 0)
     mediaQuery?.addEventListener('change', onSystemThemeChange)
   })
 
   onUnmounted(() => {
+    if (syncTimer !== undefined) clearTimeout(syncTimer)
     mediaQuery?.removeEventListener('change', onSystemThemeChange)
   })
 

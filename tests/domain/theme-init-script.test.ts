@@ -103,4 +103,25 @@ describe('theme init script', () => {
     expect(metas).toHaveLength(1)
     expect(metas[0]?.getAttribute('content')).toBe('#161311')
   })
+
+  it('consolidates the static light and dark media metas into one active color', () => {
+    stubSystemTheme(true)
+    for (const [content, media] of [
+      ['#f5f2eb', '(prefers-color-scheme: light)'],
+      ['#161311', '(prefers-color-scheme: dark)']
+    ]) {
+      const meta = document.createElement('meta')
+      meta.setAttribute('name', 'theme-color')
+      meta.setAttribute('content', content)
+      meta.setAttribute('media', media)
+      document.head.appendChild(meta)
+    }
+
+    runInitScript()
+
+    const metas = document.querySelectorAll('meta[name="theme-color"]')
+    expect(metas).toHaveLength(1)
+    expect(metas[0]?.getAttribute('content')).toBe('#161311')
+    expect(metas[0]?.hasAttribute('media')).toBe(false)
+  })
 })

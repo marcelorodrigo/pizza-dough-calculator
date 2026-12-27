@@ -2,12 +2,15 @@
 import { createDefaultWaterTemperatureState } from '../../domain/calculator-inputs'
 import { isWaterTemperatureInput } from '../../domain/calculator-persistence'
 import { usePersistedCalculatorState } from '../../composables/usePersistedCalculatorState'
+import { createPageHead } from '../../utils/seo'
 
 const calculator = usePersistedCalculatorState(
   'water-temperature',
   createDefaultWaterTemperatureState,
   isWaterTemperatureInput
 )
+
+useHead(createPageHead('/tools/water-temperature'))
 </script>
 
 <template>

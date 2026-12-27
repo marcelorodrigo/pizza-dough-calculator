@@ -9,7 +9,10 @@ export function usePersistedCalculatorState<T>(
 ) {
   const state = ref<T>(defaults())
   const hasLoaded = ref(false)
-  const stateStore = store ?? useNuxtApp().$calculatorStateStore
+  const stateStore = store ?? useNuxtApp().$calculatorStateStore ?? {
+    load: () => null,
+    save: () => {}
+  }
 
   onMounted(() => {
     const saved = stateStore.load(key)

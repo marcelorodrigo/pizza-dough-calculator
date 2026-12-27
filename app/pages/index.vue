@@ -1,3 +1,9 @@
+<script setup lang="ts">
+import { createPageHead } from '../utils/seo'
+
+useHead(createPageHead('/'))
+</script>
+
 <template>
   <PageHeader
     eyebrow="Your next bake, well measured"
