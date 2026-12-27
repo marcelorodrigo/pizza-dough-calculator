@@ -13,7 +13,7 @@ defineProps<{
 
 <template>
   <section
-    class="sticky top-[94px] overflow-hidden rounded-[15px] border border-line bg-paper shadow-card below-720:static below-720:row-start-1"
+    class="overflow-hidden rounded-[15px] border border-line bg-paper shadow-card"
     aria-labelledby="results-heading"
     aria-live="polite"
   >

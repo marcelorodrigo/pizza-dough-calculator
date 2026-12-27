@@ -1,4 +1,6 @@
 import { expect, test } from '@nuxt/test-utils/playwright'
+import { createDefaultDoughRecipeInput } from '../../app/domain/dough-recipe/defaults'
+import { encodeRecipeShare } from '../../app/utils/recipe-share'
 
 test('static output serves every calculator route', async ({ page, goto }) => {
   const routes = [
@@ -87,6 +89,17 @@ test('restores the last recipe inputs after reloading', async ({ page, goto }) =
   await page.reload()
 
   await expect(page.getByLabel('Room fermentation time')).toHaveValue('12')
+})
+
+test('restores a recipe shared in the URL hash and shows share controls', async ({ page, goto }) => {
+  const shared = createDefaultDoughRecipeInput()
+  shared.ingredients.hydrationPercent = 72
+  const encoded = encodeRecipeShare(shared)
+
+  await goto(`/#r=${encoded}`, { waitUntil: 'hydration' })
+
+  await expect(page.getByRole('spinbutton', { name: /Hydration/ })).toHaveValue('72')
+  await expect(page.getByRole('region', { name: 'Share this recipe' })).toBeVisible()
 })
 
 test('serves the calculator shell and calculates after going offline', async ({ page, context, goto }) => {
