@@ -14,5 +14,6 @@ useHead(createPageHead('/'))
     <template #title>A better dough<br>starts with a plan.</template>
   </PageHeader>
   <DoughRecipeWorkspace />
+  <ToolNotes path="/" />
   <CalculatorNavigation />
 </template>

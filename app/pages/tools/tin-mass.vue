@@ -21,5 +21,6 @@ useHead(createPageHead('/tools/tin-mass'))
     badge="Baker’s tool"
   />
   <TinDoughMassCalculator v-model="calculator" />
+  <ToolNotes path="/tools/tin-mass" />
   <CalculatorNavigation />
 </template>

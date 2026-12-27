@@ -36,6 +36,8 @@ describe('DefaultLayout', () => {
     expect(wrapper.get('header').exists()).toBe(true)
     expect(wrapper.get('#main-content').text()).toContain('Page content')
     expect(wrapper.get('.site-footer').text()).toContain('Good dough takes time.')
+    expect(wrapper.get('.footer-about-link').attributes('href')).toBe('/about')
+    expect(wrapper.get('.footer-about-link').text()).toBe('About & privacy')
     expect(wrapper.find('output').exists()).toBe(false)
   })
 })

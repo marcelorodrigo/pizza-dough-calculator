@@ -14,6 +14,28 @@ test('static output serves every calculator route', async ({ page, goto }) => {
   }
 })
 
+test('serves the prerendered about page, tool notes, llms.txt and sitemap', async ({ page }) => {
+  const aboutResponse = await page.request.get('/about')
+  expect(aboutResponse.status()).toBe(200)
+  const aboutHtml = await aboutResponse.text()
+  expect(aboutHtml).toContain('A quiet kitchen tool.')
+  expect(aboutHtml).toContain('Source on GitHub')
+
+  const tinResponse = await page.request.get('/tools/tin-mass')
+  expect(tinResponse.status()).toBe(200)
+  const tinHtml = await tinResponse.text()
+  expect(tinHtml).toContain('How tin dough mass is estimated')
+  expect(tinHtml).toContain('Should I measure the tin inside or outside?')
+
+  const llmsResponse = await page.request.get('/llms.txt')
+  expect(llmsResponse.ok()).toBe(true)
+  expect(await llmsResponse.text()).toContain('https://pizza.marcelorodrigo.com/tools/water-temperature')
+
+  const sitemapResponse = await page.request.get('/sitemap.xml')
+  expect(sitemapResponse.ok()).toBe(true)
+  expect(await sitemapResponse.text()).toContain('https://pizza.marcelorodrigo.com/about')
+})
+
 test('returns 404 for missing assets and unknown routes', async ({ page }) => {
   expect((await page.request.get('/_nuxt/does-not-exist')).status()).toBe(404)
   expect((await page.request.get('/_nuxt/does-not-exist.js')).status()).toBe(404)
@@ -32,6 +54,17 @@ test('generated output includes the PWA manifest and precaching service worker',
   expect(manifestResponse.ok()).toBe(true)
   const manifest = await manifestResponse.json()
   expect(manifest.name).toBe('Tipo 00')
+  expect(manifest.id).toBe('/')
+  expect(manifest.categories).toEqual(['utilities', 'food'])
+  expect(manifest.shortcuts.map((shortcut: { url: string }) => shortcut.url)).toEqual([
+    '/',
+    '/tools/flour-strength',
+    '/tools/tin-mass',
+    '/tools/water-temperature'
+  ])
+  expect(manifest.shortcuts.every((shortcut: { name: string; description: string }) => (
+    shortcut.name.length > 0 && shortcut.description.length > 0
+  ))).toBe(true)
   expect(manifest.icons).toEqual(expect.arrayContaining([
     expect.objectContaining({ src: '/pwa-192.png', sizes: '192x192' }),
     expect.objectContaining({ src: '/pwa-512.png', sizes: '512x512' }),
@@ -67,7 +100,7 @@ test('serves the calculator shell and calculates after going offline', async ({ 
   await context.setOffline(true)
   await page.goto('/tools/tin-mass')
 
-  await expect(page.getByRole('heading', { name: 'Tin dough mass' })).toBeVisible()
+  await expect(page.getByRole('heading', { name: 'Tin dough mass', level: 1 })).toBeVisible()
   await page.getByLabel('Side 1').fill('30')
   await page.getByLabel('Side 2').fill('40')
   await expect(page.getByLabel('Rectangular tin dough mass')).toHaveText('600 g')

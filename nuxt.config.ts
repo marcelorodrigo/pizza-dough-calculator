@@ -1,5 +1,6 @@
 import tailwindcss from '@tailwindcss/vite'
 import { calculatorRoutes } from './app/utils/calculator-routes'
+import { sitePages } from './app/utils/site-routes'
 import { createThemeInitScript } from './app/utils/theme-init-script'
 
 const siteDescription = 'A baker-focused pizza dough calculator, ready for your next bake.'
@@ -46,9 +47,11 @@ export default defineNuxtConfig({
   pwa: {
     registerType: 'prompt',
     manifest: {
+      id: '/',
       name: 'Tipo 00',
       short_name: 'Tipo 00',
       description: 'A baker-focused pizza dough calculator.',
+      categories: ['utilities', 'food'],
       theme_color: '#f5f2eb',
       background_color: '#f5f2eb',
       display: 'standalone',
@@ -58,6 +61,36 @@ export default defineNuxtConfig({
         { src: '/pwa-192.png', sizes: '192x192', type: 'image/png' },
         { src: '/pwa-512.png', sizes: '512x512', type: 'image/png' },
         { src: '/pwa-maskable-512.png', sizes: '512x512', type: 'image/png', purpose: 'maskable' }
+      ],
+      shortcuts: [
+        {
+          name: 'Recipe calculator',
+          short_name: 'Recipe',
+          url: '/',
+          description: 'Plan pizza dough by ball count, hydration, fermentation and flour mix.',
+          icons: [{ src: '/pwa-192.png', sizes: '192x192', type: 'image/png' }]
+        },
+        {
+          name: 'Flour strength calculator',
+          short_name: 'Flour strength',
+          url: '/tools/flour-strength',
+          description: 'Blend flours to a target W value or measure an existing mix.',
+          icons: [{ src: '/pwa-192.png', sizes: '192x192', type: 'image/png' }]
+        },
+        {
+          name: 'Tin dough mass calculator',
+          short_name: 'Tin mass',
+          url: '/tools/tin-mass',
+          description: 'Estimate dough mass for a round tin or rectangular sheet pan.',
+          icons: [{ src: '/pwa-192.png', sizes: '192x192', type: 'image/png' }]
+        },
+        {
+          name: 'Water temperature calculator',
+          short_name: 'Water temp',
+          url: '/tools/water-temperature',
+          description: 'Find the water temperature for your target final dough temperature.',
+          icons: [{ src: '/pwa-192.png', sizes: '192x192', type: 'image/png' }]
+        }
       ]
     },
     workbox: {
@@ -70,7 +103,7 @@ export default defineNuxtConfig({
   nitro: {
     preset: 'static',
     prerender: {
-      routes: calculatorRoutes.map(route => route.path),
+      routes: [...calculatorRoutes, ...sitePages].map(route => route.path),
       crawlLinks: true,
       failOnError: true
     }
