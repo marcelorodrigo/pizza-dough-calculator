@@ -54,6 +54,7 @@ function update<K extends keyof DoughRecipeInput['target']>(
     <ToggleFieldGroup
       :model-value="modelValue.secondGroupEnabled"
       label="Add a second ball size"
+      :field-gap="12"
       class="mt-[16px] mb-[16px]"
       @update:model-value="update('secondGroupEnabled', $event)"
     >
@@ -67,6 +68,7 @@ function update<K extends keyof DoughRecipeInput['target']>(
       <ToggleFieldGroup
         :model-value="modelValue.oldDoughInEnabled"
         label="Include old dough in"
+        :field-gap="12"
         @update:model-value="update('oldDoughInEnabled', $event)"
       >
         <NumberField label="Old dough in" unit="%" :model-value="modelValue.oldDoughInPercent" :min="0" :max="20" :step="1" :error="errors['target.oldDoughInPercent']" @update:model-value="update('oldDoughInPercent', $event)" />

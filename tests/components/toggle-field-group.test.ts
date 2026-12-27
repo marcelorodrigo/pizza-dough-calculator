@@ -28,4 +28,13 @@ describe('ToggleFieldGroup', () => {
 
     expect(wrapper.emitted('update:modelValue')).toEqual([[true]])
   })
+
+  it('passes a compact gap to the conditional fields grid', () => {
+    const wrapper = mount(ToggleFieldGroup, {
+      props: { modelValue: true, label: 'Optional group', fieldGap: 12 },
+      slots: { default: '<p>Conditional field</p>' }
+    })
+
+    expect(wrapper.get('div.grid').classes()).toContain('gap-[12px]')
+  })
 })

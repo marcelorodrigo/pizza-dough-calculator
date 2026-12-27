@@ -15,4 +15,11 @@ describe('FormGrid', () => {
     expect(wrapper.classes()).toContain('gap-[14px]')
     for (const className of expected) expect(wrapper.classes()).toContain(className)
   })
+
+  it('allows the compact 12px gap for one-off fields', () => {
+    const wrapper = mount(FormGrid, { props: { gap: 12 } })
+
+    expect(wrapper.classes()).toContain('gap-[12px]')
+    expect(wrapper.classes()).not.toContain('gap-[14px]')
+  })
 })

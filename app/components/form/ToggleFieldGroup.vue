@@ -5,8 +5,10 @@ withDefaults(defineProps<{
   label: string
   ariaLabel?: string
   fieldColumns?: 1 | 2 | 3 | 4
+  fieldGap?: 12 | 14
 }>(), {
-  fieldColumns: 2
+  fieldColumns: 2,
+  fieldGap: 14
 })
 const model = defineModel<boolean>({ required: true })
 </script>
@@ -29,7 +31,7 @@ const model = defineModel<boolean>({ required: true })
     :model-value="model"
     @update:model-value="model = $event"
   />
-  <FormGrid v-if="model" :columns="fieldColumns" class="col-span-full">
+  <FormGrid v-if="model" :columns="fieldColumns" :gap="fieldGap" class="col-span-full">
     <slot />
   </FormGrid>
 </template>
