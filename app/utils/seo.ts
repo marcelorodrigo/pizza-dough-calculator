@@ -62,6 +62,28 @@ function createFaqStructuredData(path: ToolContentPath): Record<string, unknown>
   }
 }
 
+/** Builds the BreadcrumbList JSON-LD block for a route. */
+function createBreadcrumbStructuredData(label: string, url: string): Record<string, unknown> {
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      {
+        '@type': 'ListItem',
+        position: 1,
+        name: 'Home',
+        item: `${SITE_URL}/`
+      },
+      {
+        '@type': 'ListItem',
+        position: 2,
+        name: label,
+        item: url
+      }
+    ]
+  }
+}
+
 /** Builds the full Nuxt head input, including social and structured data, for a route path. */
 export function createPageHead(path: string) {
   const route = calculatorRoutes.find(entry => entry.path === path)
@@ -95,66 +117,34 @@ export function createPageHead(path: string) {
     })
 
     if (route.path.startsWith('/tools/')) {
-      structuredData.push({
-        '@context': 'https://schema.org',
-        '@type': 'BreadcrumbList',
-        itemListElement: [
-          {
-            '@type': 'ListItem',
-            position: 1,
-            name: 'Home',
-            item: `${SITE_URL}/`
-          },
-          {
-            '@type': 'ListItem',
-            position: 2,
-            name: route.navTitle,
-            item: url
-          }
-        ]
-      })
+      structuredData.push(createBreadcrumbStructuredData(route.navTitle, url))
     }
 
     structuredData.push(createFaqStructuredData(route.path as ToolContentPath))
   }
 
   if (page) {
-    structuredData.push({
-      '@context': 'https://schema.org',
-      '@type': 'WebPage',
-      name: page.title,
-      url,
-      description: page.description,
-      inLanguage: 'en',
-      isPartOf: {
-        '@type': 'WebSite',
-        name: SITE_NAME,
-        url: SITE_URL
-      },
-      publisher: {
-        '@type': 'Organization',
-        name: SITE_NAME,
-        url: SITE_URL
-      }
-    })
-    structuredData.push({
-      '@context': 'https://schema.org',
-      '@type': 'BreadcrumbList',
-      itemListElement: [
-        {
-          '@type': 'ListItem',
-          position: 1,
-          name: 'Home',
-          item: `${SITE_URL}/`
+    structuredData.push(
+      {
+        '@context': 'https://schema.org',
+        '@type': 'WebPage',
+        name: page.title,
+        url,
+        description: page.description,
+        inLanguage: 'en',
+        isPartOf: {
+          '@type': 'WebSite',
+          name: SITE_NAME,
+          url: SITE_URL
         },
-        {
-          '@type': 'ListItem',
-          position: 2,
-          name: page.label,
-          item: url
+        publisher: {
+          '@type': 'Organization',
+          name: SITE_NAME,
+          url: SITE_URL
         }
-      ]
-    })
+      },
+      createBreadcrumbStructuredData(page.label, url)
+    )
   }
 
   return {
