@@ -32,7 +32,7 @@ function updateShare(index: number, value: number) {
 
 <template>
   <SectionCard heading-id="flour-heading" eyebrow="Build the base" title="Flour & ingredients" step="02">
-    <div class="grid grid-cols-2 gap-[14px] below-420:grid-cols-1">
+    <FormGrid :columns="2">
       <SelectField
         label="Number of flours"
         :options="flourCountOptions"
@@ -42,7 +42,7 @@ function updateShare(index: number, value: number) {
       <NumberField label="Hydration" unit="%" :model-value="modelValue.hydrationPercent" :min="40" :max="100" :step="1" :error="errors['ingredients.hydrationPercent']" @update:model-value="update('hydrationPercent', $event)" />
       <NumberField label="Salt" unit="%" :model-value="modelValue.saltPercent" :min="0" :max="6" :step="0.1" :error="errors['ingredients.saltPercent']" @update:model-value="update('saltPercent', $event)" />
       <NumberField label="Fat" unit="%" :model-value="modelValue.fatPercent" :min="0" :max="10" :step="0.1" :disabled="!modelValue.fatEnabled" :error="errors['ingredients.fatPercent']" @update:model-value="update('fatPercent', $event)" />
-    </div>
+    </FormGrid>
     <div class="mt-[16px] mb-[16px] flex flex-wrap gap-x-[20px] gap-y-[12px]">
       <CheckboxField
         label="Add fat to the dough"
@@ -52,7 +52,7 @@ function updateShare(index: number, value: number) {
     </div>
     <div v-if="modelValue.flourCount > 1">
       <p class="my-4">Shares must total exactly 100% for individual amounts.</p>
-      <div class="grid grid-cols-3 gap-[14px] below-720:grid-cols-2 below-420:grid-cols-1">
+      <FormGrid :columns="3">
         <NumberField
           v-for="index in modelValue.flourCount" :key="index"
           :label="`Flour ${index} share`" unit="%"
@@ -60,7 +60,7 @@ function updateShare(index: number, value: number) {
           :error="errors[`ingredients.flourShares.${index - 1}`]"
           @update:model-value="updateShare(index - 1, $event)"
         />
-      </div>
+      </FormGrid>
     </div>
   </SectionCard>
 </template>
