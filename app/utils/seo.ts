@@ -1,4 +1,6 @@
 import { calculatorRoutes } from './calculator-routes'
+import { sitePages } from './site-routes'
+import { toolContent, type ToolContentPath } from './tool-content'
 
 export const SITE_URL = 'https://pizza.marcelorodrigo.com'
 export const SITE_NAME = 'Tipo 00'
@@ -37,22 +39,66 @@ const routeFeatureLists: Record<string, string[]> = {
   ]
 }
 
-/** Builds the absolute URL for a calculator route path. */
+/** Builds the absolute URL for a site route path. */
 export function absoluteUrl(path: string): string {
   return `${SITE_URL}${path}`
+}
+
+/** Builds the FAQPage JSON-LD block from the visible tool content. */
+function createFaqStructuredData(path: ToolContentPath): Record<string, unknown> {
+  const content = toolContent[path]
+
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    mainEntity: content.faqs.map(faq => ({
+      '@type': 'Question',
+      name: faq.question,
+      acceptedAnswer: {
+        '@type': 'Answer',
+        text: faq.answer
+      }
+    }))
+  }
+}
+
+/** Builds the BreadcrumbList JSON-LD block for a route. */
+function createBreadcrumbStructuredData(label: string, url: string): Record<string, unknown> {
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      {
+        '@type': 'ListItem',
+        position: 1,
+        name: 'Home',
+        item: `${SITE_URL}/`
+      },
+      {
+        '@type': 'ListItem',
+        position: 2,
+        name: label,
+        item: url
+      }
+    ]
+  }
 }
 
 /** Builds the full Nuxt head input, including social and structured data, for a route path. */
 export function createPageHead(path: string) {
   const route = calculatorRoutes.find(entry => entry.path === path)
-  if (!route) {
+  const page = route ? undefined : sitePages.find(entry => entry.path === path)
+  if (!route && !page) {
     throw new Error(`Unknown calculator route: ${path}`)
   }
 
-  const url = absoluteUrl(route.path)
-  const featureList = routeFeatureLists[route.path] ?? []
-  const structuredData: Record<string, unknown>[] = [
-    {
+  const metadata = route ?? page!
+  const url = absoluteUrl(metadata.path)
+  const structuredData: Record<string, unknown>[] = []
+
+  if (route) {
+    const featureList = routeFeatureLists[route.path] ?? []
+    structuredData.push({
       '@context': 'https://schema.org',
       '@type': 'WebApplication',
       name: SITE_NAME,
@@ -68,36 +114,45 @@ export function createPageHead(path: string) {
         name: SITE_NAME,
         url: SITE_URL
       }
-    }
-  ]
-
-  if (route.path.startsWith('/tools/')) {
-    structuredData.push({
-      '@context': 'https://schema.org',
-      '@type': 'BreadcrumbList',
-      itemListElement: [
-        {
-          '@type': 'ListItem',
-          position: 1,
-          name: 'Home',
-          item: `${SITE_URL}/`
-        },
-        {
-          '@type': 'ListItem',
-          position: 2,
-          name: route.navTitle,
-          item: url
-        }
-      ]
     })
+
+    if (route.path.startsWith('/tools/')) {
+      structuredData.push(createBreadcrumbStructuredData(route.navTitle, url))
+    }
+
+    structuredData.push(createFaqStructuredData(route.path as ToolContentPath))
+  }
+
+  if (page) {
+    structuredData.push(
+      {
+        '@context': 'https://schema.org',
+        '@type': 'WebPage',
+        name: page.title,
+        url,
+        description: page.description,
+        inLanguage: 'en',
+        isPartOf: {
+          '@type': 'WebSite',
+          name: SITE_NAME,
+          url: SITE_URL
+        },
+        publisher: {
+          '@type': 'Organization',
+          name: SITE_NAME,
+          url: SITE_URL
+        }
+      },
+      createBreadcrumbStructuredData(page.label, url)
+    )
   }
 
   return {
-    title: route.title,
+    title: metadata.title,
     meta: [
-      { name: 'description', content: route.description },
-      { property: 'og:title', content: route.title },
-      { property: 'og:description', content: route.description },
+      { name: 'description', content: metadata.description },
+      { property: 'og:title', content: metadata.title },
+      { property: 'og:description', content: metadata.description },
       { property: 'og:url', content: url },
       { property: 'og:image', content: OG_IMAGE_URL },
       { property: 'og:image:width', content: OG_IMAGE_WIDTH },
@@ -107,8 +162,8 @@ export function createPageHead(path: string) {
       { property: 'og:site_name', content: SITE_NAME },
       { property: 'og:locale', content: 'en_US' },
       { name: 'twitter:card', content: 'summary_large_image' },
-      { name: 'twitter:title', content: route.title },
-      { name: 'twitter:description', content: route.description },
+      { name: 'twitter:title', content: metadata.title },
+      { name: 'twitter:description', content: metadata.description },
       { name: 'twitter:image', content: OG_IMAGE_URL }
     ],
     link: [

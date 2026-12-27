@@ -21,5 +21,6 @@ useHead(createPageHead('/tools/flour-strength'))
     badge="Baker’s tool"
   />
   <FlourStrengthCalculator v-model="calculator" />
+  <ToolNotes path="/tools/flour-strength" />
   <CalculatorNavigation />
 </template>

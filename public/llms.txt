@@ -1,0 +1,19 @@
+# Tipo 00 — Pizza Dough Calculator
+
+> A baker-focused, free pizza dough calculator that runs entirely in the browser on your own device.
+
+## Tools
+
+- [Recipe calculator](https://pizza.marcelorodrigo.com/): Plan pizza dough by ball count, weight, hydration, fermentation, flour mix and preferments.
+- [Flour strength calculator](https://pizza.marcelorodrigo.com/tools/flour-strength): Blend two flours to a target W value or calculate the weighted strength of an existing mix of up to four flours.
+- [Tin dough mass calculator](https://pizza.marcelorodrigo.com/tools/tin-mass): Estimate the dough mass for a round pizza tin or rectangular sheet pan from its inside dimensions and a thickness adjustment.
+- [Water temperature calculator](https://pizza.marcelorodrigo.com/tools/water-temperature): Find the water temperature needed to reach your target final dough temperature, accounting for room temperature and mixer friction.
+
+## Privacy
+
+Tipo 00 keeps your inputs on your device. There are no accounts, no server and no cloud storage; calculations run in the browser and the app works offline after the first visit.
+
+## Source
+
+- [About Tipo 00](https://pizza.marcelorodrigo.com/about)
+- [Source on GitHub](https://github.com/marcelorodrigo/tipo00)

@@ -1,5 +1,7 @@
 import { describe, expect, it } from 'vitest'
 import { calculatorRoutes } from '../app/utils/calculator-routes'
+import { sitePages } from '../app/utils/site-routes'
+import { toolContent, type ToolContentPath } from '../app/utils/tool-content'
 import { createPageHead, SITE_URL } from '../app/utils/seo'
 
 type PageHead = ReturnType<typeof createPageHead>
@@ -106,7 +108,93 @@ describe('route SEO metadata', () => {
     }
   })
 
-  it('adds a BreadcrumbList only to tool routes', () => {
+  it('emits FAQPage JSON-LD matching the visible tool content for every calculator route', () => {
+    for (const route of calculatorRoutes) {
+      const head = createPageHead(route.path)
+      const data = parseJsonLd(head)
+      const faqPage = data.find(entry => entry['@type'] === 'FAQPage')
+      const content = toolContent[route.path as ToolContentPath]
+
+      expect(faqPage).toEqual({
+        '@context': 'https://schema.org',
+        '@type': 'FAQPage',
+        mainEntity: content.faqs.map(faq => ({
+          '@type': 'Question',
+          name: faq.question,
+          acceptedAnswer: {
+            '@type': 'Answer',
+            text: faq.answer
+          }
+        }))
+      })
+    }
+  })
+
+  it('emits valid JSON-LD in every script block', () => {
+    for (const route of calculatorRoutes) {
+      const head = createPageHead(route.path)
+      for (const script of head.script) {
+        expect(script.type).toBe('application/ld+json')
+        expect(() => JSON.parse(script.innerHTML)).not.toThrow()
+      }
+    }
+  })
+
+  it('gives non-calculator pages unique metadata and structured data', () => {
+    const calculatorTitles = calculatorRoutes.map(route => route.title)
+    const calculatorDescriptions = calculatorRoutes.map(route => route.description)
+
+    for (const page of sitePages) {
+      const head = createPageHead(page.path)
+      const url = `${SITE_URL}${page.path}`
+      const description = findMeta(head, 'name', 'description')?.content ?? ''
+      const data = parseJsonLd(head)
+
+      expect(head.title).toBe(page.title)
+      expect(head.title).toContain('Tipo 00')
+      expect(head.title.length).toBeLessThanOrEqual(70)
+      expect(calculatorTitles).not.toContain(head.title)
+      expect(description).toBe(page.description)
+      expect(description.length).toBeGreaterThanOrEqual(140)
+      expect(description.length).toBeLessThanOrEqual(160)
+      expect(calculatorDescriptions).not.toContain(description)
+      expect(head.link).toContainEqual({ rel: 'canonical', href: url })
+      expect(findMeta(head, 'property', 'og:title')?.content).toBe(page.title)
+      expect(findMeta(head, 'property', 'og:description')?.content).toBe(page.description)
+      expect(findMeta(head, 'property', 'og:url')?.content).toBe(url)
+      expect(findMeta(head, 'name', 'twitter:title')?.content).toBe(page.title)
+      expect(findMeta(head, 'name', 'twitter:description')?.content).toBe(page.description)
+      expect(data.find(entry => entry['@type'] === 'WebPage')).toMatchObject({
+        '@context': 'https://schema.org',
+        '@type': 'WebPage',
+        name: page.title,
+        url,
+        description: page.description,
+        inLanguage: 'en'
+      })
+      expect(data.find(entry => entry['@type'] === 'BreadcrumbList')).toMatchObject({
+        '@context': 'https://schema.org',
+        '@type': 'BreadcrumbList',
+        itemListElement: [
+          {
+            '@type': 'ListItem',
+            position: 1,
+            name: 'Home',
+            item: `${SITE_URL}/`
+          },
+          {
+            '@type': 'ListItem',
+            position: 2,
+            name: page.label,
+            item: url
+          }
+        ]
+      })
+      expect(data.some(entry => entry['@type'] === 'FAQPage')).toBe(false)
+    }
+  })
+
+  it('adds a BreadcrumbList to tool routes', () => {
     for (const route of calculatorRoutes) {
       const data = parseJsonLd(createPageHead(route.path))
       const breadcrumb = data.find(entry => entry['@type'] === 'BreadcrumbList')

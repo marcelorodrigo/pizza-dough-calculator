@@ -21,5 +21,6 @@ useHead(createPageHead('/tools/water-temperature'))
     badge="Baker’s tool"
   />
   <WaterTemperatureCalculator v-model="calculator" />
+  <ToolNotes path="/tools/water-temperature" />
   <CalculatorNavigation />
 </template>
