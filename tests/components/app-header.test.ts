@@ -30,7 +30,7 @@ describe('AppHeader', () => {
     })
 
     expect(wrapper.get('.brand').attributes('href')).toBe('/')
-    expect(wrapper.get('.brand').attributes('aria-label')).toBe('Dough Notes home')
+    expect(wrapper.get('.brand').attributes('aria-label')).toBe('Tipo 00 home')
     expect(wrapper.get('nav').attributes('aria-label')).toBe('Calculators')
 
     const links = wrapper.findAll('.primary-nav__link')

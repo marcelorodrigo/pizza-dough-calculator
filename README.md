@@ -1,4 +1,4 @@
-# Pizza Dough Calculator
+# Tipo 00 — Pizza Dough Calculator
 
 A planning tool for home pizza makers that runs in a phone browser. Calculate how much dough you need, divide the flour across up to six flours and preferments, size the dough to your pan, and bring your water to the right temperature. The app keeps your inputs on your device.
 

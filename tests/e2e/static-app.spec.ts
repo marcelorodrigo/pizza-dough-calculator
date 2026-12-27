@@ -28,7 +28,7 @@ test('generated output includes the PWA manifest and precaching service worker',
   const manifestResponse = await page.request.get('/manifest.webmanifest')
   expect(manifestResponse.ok()).toBe(true)
   const manifest = await manifestResponse.json()
-  expect(manifest.name).toBe('Dough Notes')
+  expect(manifest.name).toBe('Tipo 00')
   expect(manifest.icons).toEqual(expect.arrayContaining([
     expect.objectContaining({ src: '/pwa-192.png', sizes: '192x192' }),
     expect.objectContaining({ src: '/pwa-512.png', sizes: '512x512' }),

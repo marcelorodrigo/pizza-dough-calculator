@@ -12,12 +12,12 @@ const { preference, setPreference } = useThemePreference()
     <div
       class="mx-auto flex min-h-[74px] w-[min(1240px,calc(100%_-_48px))] items-center gap-[48px] below-960:flex-wrap below-960:justify-between below-960:gap-[10px] below-960:pt-[12px] below-720:min-h-[65px] below-720:w-[calc(100%_-_30px)]"
     >
-      <NuxtLink class="brand inline-flex flex-[0_0_auto] items-center gap-[10px] no-underline" to="/" aria-label="Dough Notes home">
+      <NuxtLink class="brand inline-flex flex-[0_0_auto] items-center gap-[10px] no-underline" to="/" aria-label="Tipo 00 home">
         <span
           class="grid h-[35px] w-[35px] place-items-center rounded-full bg-clay font-serif text-[21px] font-bold text-on-clay below-720:h-[31px] below-720:w-[31px] below-720:text-[19px]"
           aria-hidden="true"
-        >D</span>
-        <span class="text-[18px] font-bold tracking-[-.05em] below-720:text-[16px]">Dough<span class="text-clay-dark">Notes</span></span>
+        >T</span>
+        <span class="text-[18px] font-bold tracking-[-.05em] below-720:text-[16px]">Tipo <span class="text-clay-dark">00</span></span>
       </NuxtLink>
       <nav
         class="flex items-center gap-[5px] below-960:order-2 below-960:-mx-[15px] below-960:w-[calc(100%_+_30px)] below-960:gap-0 below-960:overflow-x-auto below-960:border-t below-960:border-line-subtle below-960:px-[8px]"

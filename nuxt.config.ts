@@ -15,7 +15,7 @@ export default defineNuxtConfig({
   modules: ['@vite-pwa/nuxt'],
   app: {
     head: {
-      title: 'Dough Notes — Pizza dough calculator',
+      title: 'Tipo 00 — Pizza dough calculator',
       meta: [
         { name: 'description', content: 'A baker-focused pizza dough calculator, ready for your next bake.' },
         { name: 'color-scheme', content: 'light dark' },
@@ -28,8 +28,8 @@ export default defineNuxtConfig({
   pwa: {
     registerType: 'prompt',
     manifest: {
-      name: 'Dough Notes',
-      short_name: 'Dough Notes',
+      name: 'Tipo 00',
+      short_name: 'Tipo 00',
       description: 'A baker-focused pizza dough calculator.',
       theme_color: '#f5f2eb',
       background_color: '#f5f2eb',
