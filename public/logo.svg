@@ -1,0 +1,101 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="Classic slice of pizza napoletana">
+  <defs>
+    <clipPath id="sauce">
+      <path d="M256 448 L124 232 Q256 140 388 232 Z"/>
+    </clipPath>
+    <g id="leaf">
+      <path d="M0 0 C 14 -22, 42 -28, 62 -12 C 50 10, 18 18, 0 0 Z" fill="#4f8a3c"/>
+      <path d="M6 -2 C 20 -14, 42 -18, 58 -12 C 44 -2, 22 8, 6 -2 Z" fill="#63a04c"/>
+      <path d="M8 -1 L54 -11" stroke="#346527" stroke-width="3" stroke-linecap="round" fill="none"/>
+      <path d="M0 0 L-12 6" stroke="#6fa85a" stroke-width="4" stroke-linecap="round" fill="none"/>
+    </g>
+  </defs>
+  <!-- slice, tilted left like D3 -->
+  <g transform="translate(256 256) scale(1.3) translate(-235.5 -275.5)">
+  <g transform="rotate(-10 256 290)">
+  <!-- tomato sauce surface -->
+  <path d="M256 448 L124 232 Q256 140 388 232 Z" fill="#b35437"/>
+  <path d="M256 448 L124 232 Q256 140 388 232 Z" fill="none" stroke="#87402b" stroke-width="8" stroke-linejoin="round"/>
+  <!-- sauce highlights, kept inside the slice -->
+  <g clip-path="url(#sauce)">
+    <ellipse cx="196" cy="330" rx="26" ry="44" fill="#c26a48" opacity="0.6" transform="rotate(24 196 330)"/>
+    <ellipse cx="304" cy="272" rx="18" ry="30" fill="#c26a48" opacity="0.55" transform="rotate(-18 304 272)"/>
+  </g>
+  <!-- cornicione -->
+  <path d="M100 176 Q256 64 412 176 L388 232 Q256 140 124 232 Z" fill="#d99a52"/>
+  <path d="M104 180 Q256 70 408 180 L398 198 Q256 90 114 198 Z" fill="#eab878"/>
+  <!-- charred blisters: uneven sizes, angles and spacing -->
+  <g fill="#6b3a22">
+    <ellipse cx="122" cy="186" rx="8" ry="6" transform="rotate(-50 122 186)"/>
+    <ellipse cx="146" cy="164" rx="16" ry="9" transform="rotate(-38 146 164)"/>
+    <ellipse cx="177" cy="150" rx="9" ry="6" transform="rotate(-30 177 150)"/>
+    <ellipse cx="200" cy="133" rx="18" ry="8" transform="rotate(-22 200 133)"/>
+    <ellipse cx="232" cy="158" rx="7" ry="5" transform="rotate(-10 232 158)"/>
+    <ellipse cx="249" cy="126" rx="9" ry="6"/>
+    <ellipse cx="268" cy="148" rx="6" ry="4" transform="rotate(10 268 148)"/>
+    <ellipse cx="294" cy="129" rx="15" ry="9" transform="rotate(16 294 129)"/>
+    <ellipse cx="323" cy="153" rx="11" ry="7" transform="rotate(24 323 153)"/>
+    <ellipse cx="343" cy="142" rx="7" ry="5" transform="rotate(30 343 142)"/>
+    <ellipse cx="367" cy="166" rx="17" ry="9" transform="rotate(42 367 166)"/>
+    <ellipse cx="392" cy="184" rx="8" ry="6" transform="rotate(54 392 184)"/>
+  </g>
+  <g fill="#4a2618">
+    <circle cx="158" cy="140" r="3"/>
+    <circle cx="211" cy="116" r="4"/>
+    <circle cx="286" cy="108" r="3.5"/>
+    <circle cx="337" cy="124" r="4"/>
+    <circle cx="377" cy="150" r="3"/>
+    <circle cx="256" cy="150" r="2.5"/>
+  </g>
+  <!-- toppings stay inside the sauce area -->
+  <g clip-path="url(#sauce)">
+    <!-- melted mozzarella: shadow layer -->
+    <g fill="#e6bf7f">
+      <circle cx="210" cy="282" r="42"/>
+      <circle cx="248" cy="306" r="30"/>
+      <circle cx="190" cy="314" r="24"/>
+      <circle cx="316" cy="258" r="36"/>
+      <circle cx="342" cy="288" r="24"/>
+      <circle cx="256" cy="366" r="26"/>
+      <circle cx="280" cy="386" r="16"/>
+      <circle cx="262" cy="212" r="26"/>
+    </g>
+    <!-- mozzarella -->
+    <g fill="#fff7e6">
+      <circle cx="210" cy="274" r="39"/>
+      <circle cx="248" cy="298" r="27"/>
+      <circle cx="190" cy="306" r="21"/>
+      <circle cx="316" cy="250" r="33"/>
+      <circle cx="342" cy="280" r="21"/>
+      <circle cx="256" cy="358" r="23"/>
+      <circle cx="280" cy="378" r="13"/>
+      <circle cx="262" cy="206" r="23"/>
+    </g>
+    <!-- toasted spots on cheese -->
+    <g fill="#d59a54" opacity="0.85">
+      <ellipse cx="200" cy="262" rx="11" ry="8" transform="rotate(-20 200 262)"/>
+      <ellipse cx="246" cy="290" rx="8" ry="6"/>
+      <ellipse cx="312" cy="242" rx="10" ry="7" transform="rotate(15 312 242)"/>
+      <ellipse cx="346" cy="278" rx="7" ry="5"/>
+      <ellipse cx="254" cy="354" rx="8" ry="6"/>
+      <ellipse cx="264" cy="200" rx="8" ry="6"/>
+    </g>
+    <g fill="#b9783a">
+      <circle cx="218" cy="268" r="4"/>
+      <circle cx="320" cy="252" r="3.5"/>
+      <circle cx="262" cy="364" r="3.5"/>
+    </g>
+    <!-- basil -->
+    <use href="#leaf" transform="translate(300 292) rotate(-32) scale(1.3)"/>
+    <use href="#leaf" transform="translate(212 352) rotate(24) scale(1)"/>
+    <use href="#leaf" transform="translate(272 232) rotate(2) scale(0.9)"/>
+    <!-- olive oil sheen -->
+    <g fill="#ffffff" opacity="0.55">
+      <circle cx="286" cy="316" r="5"/>
+      <circle cx="228" cy="356" r="4"/>
+      <circle cx="316" cy="288" r="3.5"/>
+    </g>
+  </g>
+  </g>
+  </g>
+</svg>
