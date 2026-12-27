@@ -1,4 +1,4 @@
-import { computed } from 'vue'
+import { computed, onBeforeUnmount, onMounted } from 'vue'
 import { calculateDoughRecipe } from '../domain/dough-recipe/calculateDoughRecipe'
 import { createDefaultDoughRecipeInput } from '../domain/dough-recipe/defaults'
 import { isDoughRecipeInput } from '../domain/dough-recipe/persistence'
@@ -12,6 +12,7 @@ import {
 } from '../domain/dough-recipe/transitions'
 import { validateDoughRecipeInput } from '../domain/dough-recipe/validation'
 import type { DoughRecipeInput, DoughStyleId, PrefermentType, TemperatureUnit } from '../domain/dough-recipe/types'
+import { readRecipeShareFromHash } from '../utils/recipe-share'
 import { usePersistedCalculatorState } from './usePersistedCalculatorState'
 
 export function useDoughRecipeState() {
@@ -20,6 +21,29 @@ export function useDoughRecipeState() {
     createDefaultDoughRecipeInput,
     isDoughRecipeInput
   )
+
+  function applySharedRecipeFromHash(): boolean {
+    if (typeof window === 'undefined') return false
+    const sharedRecipe = readRecipeShareFromHash(window.location.hash)
+    if (!sharedRecipe) return false
+    recipe.value = sharedRecipe
+    return true
+  }
+
+  let shareHashTimer: ReturnType<typeof setTimeout> | undefined
+
+  onMounted(() => {
+    if (applySharedRecipeFromHash()) return
+    // Some client navigations restore the initial hash just after hydration.
+    shareHashTimer = setTimeout(() => {
+      shareHashTimer = undefined
+      applySharedRecipeFromHash()
+    }, 0)
+  })
+
+  onBeforeUnmount(() => {
+    if (shareHashTimer !== undefined) clearTimeout(shareHashTimer)
+  })
 
   const errors = computed(() => validateDoughRecipeInput(recipe.value))
   const result = computed(() => Object.keys(errors.value).length === 0

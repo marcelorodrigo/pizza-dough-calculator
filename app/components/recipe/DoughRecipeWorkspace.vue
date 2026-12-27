@@ -51,11 +51,14 @@ const {
         @toggle-preferment="changePreferment"
       />
     </div>
-    <RecipeResultsPanel
-      :result="result"
-      :errors="errors"
-      :target-label="targetLabel"
-      :yeast-type="recipe.yeast.type"
-    />
+    <div class="sticky top-[94px] grid gap-[16px] below-720:static below-720:row-start-1">
+      <RecipeResultsPanel
+        :result="result"
+        :errors="errors"
+        :target-label="targetLabel"
+        :yeast-type="recipe.yeast.type"
+      />
+      <RecipeShareControls :recipe="recipe" />
+    </div>
   </div>
 </template>

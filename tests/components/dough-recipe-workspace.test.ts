@@ -4,6 +4,7 @@ import { afterEach, describe, expect, it, vi } from 'vitest'
 import DoughRecipeWorkspace from '../../app/components/recipe/DoughRecipeWorkspace.vue'
 import { createDefaultDoughRecipeInput } from '../../app/domain/dough-recipe/defaults'
 import type { CalculatorStateStore } from '../../app/services/calculator-state-store'
+import { encodeRecipeShare } from '../../app/utils/recipe-share'
 
 afterEach(() => vi.unstubAllGlobals())
 
@@ -248,6 +249,31 @@ describe('DoughRecipeWorkspace', () => {
     }))
 
     wrapper.unmount()
+  })
+
+  it('applies a shared hash recipe over saved state and ignores invalid share payloads', async () => {
+    const saved = createDefaultDoughRecipeInput()
+    saved.ingredients.hydrationPercent = 55
+    const shared = createDefaultDoughRecipeInput()
+    shared.ingredients.hydrationPercent = 70
+
+    window.location.hash = `#r=${encodeRecipeShare(shared)}`
+    const fromHash = mountWorkspace(saved)
+    await nextTick()
+
+    expect((numberField(fromHash.wrapper, 'Hydration').element as HTMLInputElement).value).toBe('70')
+    expect(fromHash.store.save).toHaveBeenLastCalledWith('recipe', expect.objectContaining({
+      ingredients: expect.objectContaining({ hydrationPercent: 70 })
+    }))
+    fromHash.wrapper.unmount()
+
+    window.location.hash = '#r=not-a-share'
+    const invalidHash = mountWorkspace(saved)
+    await nextTick()
+
+    expect((numberField(invalidHash.wrapper, 'Hydration').element as HTMLInputElement).value).toBe('55')
+    invalidHash.wrapper.unmount()
+    window.location.hash = ''
   })
 
   it('restores a valid saved recipe and ignores invalid saved data', async () => {
