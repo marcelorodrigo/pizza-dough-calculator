@@ -25,9 +25,9 @@ describe('ErrorPage', () => {
   it('renders the not-found state and links every calculator', async () => {
     const { wrapper, clearError } = mountError(404)
 
-    expect(wrapper.get('h1').text()).toBe('Page not found')
-    expect(wrapper.text()).toContain('Error 404')
-    expect(wrapper.text()).toContain('never made it out of the oven')
+    expect(wrapper.get('h1').text()).toBe('Dough recipe not found')
+    expect(wrapper.text()).toContain('ERROR 404')
+    expect(wrapper.text()).toContain('never made it onto the menu')
     expect(wrapper.findAll('nav a')).toHaveLength(4)
 
     await wrapper.get('button').trigger('click')

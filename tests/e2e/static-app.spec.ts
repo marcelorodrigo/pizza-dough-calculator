@@ -47,8 +47,8 @@ test('returns 404 for missing assets and unknown routes', async ({ page }) => {
   expect(notFound.status()).toBe(404)
   expect(notFound.headers()['content-type']).toContain('text/html')
   const html = await notFound.text()
-  expect(html).toContain('Page not found')
-  expect(html).toContain('Back to recipe calculator')
+  expect(html).toContain('Dough recipe not found')
+  expect(html).toContain('Back to the recipe calculator')
 })
 
 test('generated output includes the PWA manifest and precaching service worker', async ({ page }) => {
