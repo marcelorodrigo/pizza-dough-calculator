@@ -52,29 +52,29 @@ function updateYeast<K extends keyof DoughRecipeInput['yeast']>(
 
 <template>
   <SectionCard heading-id="fermentation-heading" eyebrow="Plan the rise" title="Fermentation & yeast" step="03">
-    <div class="grid grid-cols-2 gap-[14px] below-420:grid-cols-1">
+    <FormGrid :columns="2">
       <NumberField label="Room fermentation time" unit="h" :model-value="modelValue.roomHours" :min="1" :max="100" :step="1" :error="errors['fermentation.roomHours']" @update:model-value="update('roomHours', $event)" />
       <NumberField label="Room temperature" :unit="`°${modelValue.temperatureUnit}`" :model-value="modelValue.roomTemperature" :min="temperatureMinimum" :max="temperatureMaximum" :step="0.5" :error="errors['fermentation.roomTemperature']" @update:model-value="update('roomTemperature', $event)" />
-    </div>
+    </FormGrid>
 
-    <div class="mt-[16px] mb-[16px] flex flex-wrap gap-x-[20px] gap-y-[12px]">
-      <CheckboxField
-        label="Add controlled-temperature fermentation"
-        :model-value="modelValue.controlledEnabled"
-        @update:model-value="update('controlledEnabled', $event)"
-      />
-      <SelectField
-        class="ml-auto w-[min(220px,100%)]"
-        label="Temperature unit"
-        :options="temperatureUnitOptions"
-        :model-value="modelValue.temperatureUnit"
-        @update:model-value="$emit('unit-change', $event as TemperatureUnit)"
-      />
-    </div>
-    <div v-if="modelValue.controlledEnabled" class="grid grid-cols-2 gap-[14px] below-420:grid-cols-1">
+    <ToggleFieldGroup
+      :model-value="modelValue.controlledEnabled"
+      label="Add controlled-temperature fermentation"
+      class="mt-[16px] mb-[16px]"
+      @update:model-value="update('controlledEnabled', $event)"
+    >
       <NumberField label="Controlled fermentation time" unit="h" :model-value="modelValue.controlledHours" :min="0" :max="100" :step="1" :error="errors['fermentation.controlledHours']" @update:model-value="update('controlledHours', $event)" />
       <NumberField label="Controlled temperature" :unit="`°${modelValue.temperatureUnit}`" :model-value="modelValue.controlledTemperature" :min="controlledMinimum" :max="controlledMaximum" :step="0.5" :error="errors['fermentation.controlledTemperature']" @update:model-value="update('controlledTemperature', $event)" />
-    </div>
+      <template #actions>
+        <SelectField
+          class="ml-auto w-[min(220px,100%)]"
+          label="Temperature unit"
+          :options="temperatureUnitOptions"
+          :model-value="modelValue.temperatureUnit"
+          @update:model-value="$emit('unit-change', $event as TemperatureUnit)"
+        />
+      </template>
+    </ToggleFieldGroup>
 
     <hr class="my-[18px] border-t border-line-subtle">
     <RadioGroupField

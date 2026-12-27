@@ -7,6 +7,7 @@ import {
   normalizeDisabledDoughRecipeFields,
   setFlourCount,
   setTemperatureUnit,
+  toggleAutolysis,
   togglePreferment
 } from '../../app/domain/dough-recipe/transitions'
 
@@ -28,6 +29,18 @@ describe('dough recipe state transitions', () => {
     expect(() => applyDoughStyle(input, 'pan-pizza')).not.toThrow()
     expect(() => setTemperatureUnit(input, 'F')).not.toThrow()
     expect(() => togglePreferment(input, 'poolish')).not.toThrow()
+  })
+
+  it('toggles autolysis without changing the other preferments', () => {
+    const input = createDefaultDoughRecipeInput()
+    input.preferments.poolishEnabled = true
+
+    const enabled = toggleAutolysis(input)
+    const disabled = toggleAutolysis(enabled)
+
+    expect(enabled.preferments.autolysisEnabled).toBe(true)
+    expect(enabled.preferments.poolishEnabled).toBe(true)
+    expect(disabled.preferments.autolysisEnabled).toBe(false)
   })
 
   it('starts with the documented clean Neapolitan defaults', () => {

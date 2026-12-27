@@ -49,7 +49,7 @@ function changeUnit(unit: WaterTemperatureInput['temperatureUnit']) {
     variant="tool"
     copy="Balance room temperature and mixer friction to reach your desired final dough temperature."
   >
-    <div class="grid grid-cols-2 gap-[14px] below-420:grid-cols-1">
+    <FormGrid :columns="2">
       <SelectField
         label="Temperature unit"
         :options="temperatureUnitOptions"
@@ -76,10 +76,10 @@ function changeUnit(unit: WaterTemperatureInput['temperatureUnit']) {
         :error="errors.roomTemperature"
         @update:model-value="update('roomTemperature', $event)"
       />
-    </div>
-    <div class="mt-[19px] grid grid-cols-1 rounded-[10px] border border-line-strong bg-surface-subtle" aria-live="polite">
-      <div class="flex items-center justify-between gap-[12px] px-[15px] py-[13px] below-420:p-[11px]"><span class="text-[12px] text-ink-secondary">Water temperature</span><output class="font-mono text-[19px] font-medium text-olive" aria-label="Water temperature result">{{ formattedResult }}</output></div>
-    </div>
+    </FormGrid>
+    <OutputPanel>
+      <OutputItem label="Water temperature" ariaLabel="Water temperature result" :value="formattedResult" />
+    </OutputPanel>
     <p class="mb-0 mt-[12px] text-[11px] text-muted-soft">The calculated water temperature has a minimum of 4°C.</p>
   </SectionCard>
 </template>
